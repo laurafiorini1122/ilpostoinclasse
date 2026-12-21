@@ -16,7 +16,7 @@ spesso da telefono.
 
 - Gli indirizzi `/classe/01` … `/classe/15` non cambiano mai (colonna «Indirizzo sul sito»).
 - Nessun dominio nel codice: solo link relativi. Unica eccezione la 404, che calcola la radice.
-- Repository pubblico: l'Excel (su Google Drive, `G:\Il mio Drive\0 Spazio flessibile\8 SiO - Scuola`)
+- Repository pubblico: l'Excel (su Google Drive, `G:\Il mio Drive\0 Spazio flessibile\3 SiO - Scuola`)
   non entra mai. Lo script ne legge solo le colonne N., Soggetto, Tipo, Frase stimolo (D),
   Che cosa fa la classe (I), Titolo della pagina da incollare (L), Indirizzo sul sito (M),
   Come lavora la classe (R), Che cosa arriva al bambino (S). Mai G, H, J, K, Stato, Note, P, T, U.

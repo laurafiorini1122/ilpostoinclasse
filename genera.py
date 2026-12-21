@@ -34,7 +34,7 @@ from pathlib import Path
 
 # Cartella su Google Drive con l'Excel. Lo script prende da sola la versione
 # più recente (Quaderno_classe_soggetti_v7, v8, v9...).
-CARTELLA_EXCEL = Path(r"G:\Il mio Drive\0 Spazio flessibile\8 SiO - Scuola")
+CARTELLA_EXCEL = Path(r"G:\Il mio Drive\0 Spazio flessibile\3 SiO - Scuola")
 NOME_EXCEL = "Quaderno_classe_soggetti"
 FOGLIO = "Soggetti"
 
