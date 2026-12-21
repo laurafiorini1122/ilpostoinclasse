@@ -457,7 +457,9 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bo
 thead th { border-bottom: .2rem solid var(--colore); }
 tbody th { font-weight: 700; white-space: nowrap; }
 
-/* ---------- home: i due ingressi ---------- */
+/* ---------- home: nota sul linguaggio e i due ingressi ---------- */
+
+.nota-linguaggio { font-size: 1.1rem; }
 
 .ingressi {
   display: grid;

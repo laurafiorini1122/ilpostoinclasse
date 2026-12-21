@@ -81,6 +81,11 @@ MENU = [
     ("Come averlo", "come-averlo/", "come-averlo"),
 ]
 
+NOTA_LINGUAGGIO = (
+    'Per non appesantire il testo scriviamo "il bambino" e "l\'insegnante": valgono sempre '
+    "per bambine e bambini, per insegnanti donne e uomini."
+)
+
 INGRESSO_SOGGETTO = "Cerco un soggetto"
 INGRESSO_INIZIO = "Accompagno un bambino: da dove comincio"
 
@@ -593,6 +598,8 @@ def corpo_home():
 </section>
 
 {blocchi}
+<p class="nota nota-linguaggio">{e(NOTA_LINGUAGGIO)}</p>
+
 <nav class="ingressi" aria-label="Da dove cominciare">
   <a class="ingresso ingresso-soggetti" href="classe/">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
