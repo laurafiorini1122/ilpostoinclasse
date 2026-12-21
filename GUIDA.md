@@ -9,7 +9,7 @@ su GitHub Pages e come collegare in futuro il dominio ilpostoinclasse.it.
 |---|---|
 | `aggiorna_sito.bat` | Doppio clic: legge l'Excel e ricrea il sito. |
 | `anteprima.bat` | Doppio clic: apre il sito nel browser, solo sul tuo computer. |
-| `disegni/` | Qui metti i PDF dei fogli da stampare: `01.pdf`, `02.pdf` … `15.pdf`. |
+| `disegni/` | Qui metti i PDF delle schede da stampare: `01.pdf` per la classe, `01-bambino.pdf` per il bambino, `tutte-bambino.pdf` per il file unico. |
 | `testi/` | I testi delle pagine fisse e le descrizioni dell'elenco. |
 | `idee/` | Le idee dalle classi e i consigli (vedi `README.md`). |
 | `sito/` | Il sito pronto. Lo crea lo script: non modificarlo a mano. |

@@ -507,7 +507,42 @@ tbody th { font-weight: 700; white-space: nowrap; }
   font-style: italic;
   font-size: 1.25rem;
 }
-.modo { font-size: 1.3rem; }
+
+/* le due zone, il bambino (blu) e la classe (terracotta) */
+.salti { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.salto {
+  flex: 1 1 14rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: .75rem 1.25rem;
+  border-radius: var(--raggio);
+  color: var(--bianco);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.salto:hover { text-decoration: underline; }
+.salto-bambino, .zona-bambino { --zona: var(--blu); }
+.salto-classe, .zona-classe { --zona: var(--accento); }
+.salto { background: var(--zona); }
+.zona {
+  background: var(--bianco);
+  border: .25rem solid var(--zona);
+  border-radius: var(--raggio);
+  overflow: hidden;
+  margin: 0 0 2.5rem;
+}
+.zona-testa { background: var(--zona); color: var(--bianco); padding: 1rem 1.5rem 1.1rem; }
+.zona-testa h2 { font-size: 1.8rem; margin: 0; }
+.zona-corpo { padding: 1.5rem; }
+.zona-corpo h3 { color: var(--zona); font-size: 1.3rem; margin-top: 2rem; }
+.zona-corpo h3:first-child { margin-top: 0; }
+.zona-corpo > :last-child { margin-bottom: 0; }
+.pulsante-bambino { background: var(--blu); box-shadow: 0 .25rem 0 var(--blu-scuro); }
+.pulsante-bambino:hover { background: var(--blu-scuro); }
+.tutte-le-schede { margin-top: 2.5rem; }
 
 /* messaggio da leggere alla classe (Per cominciare) */
 .messaggio {
@@ -524,7 +559,6 @@ tbody th { font-weight: 700; white-space: nowrap; }
   font-style: italic;
   color: var(--blu-scuro);
 }
-.pagina4 { margin-top: 1rem; }
 .vuoto { color: var(--testo-tenue); font-style: italic; }
 
 .contributi { list-style: none; padding: 0; margin: 1rem 0 0; }
@@ -616,13 +650,13 @@ tbody th { font-weight: 700; white-space: nowrap; }
 /* ---------- colori forzati (contrasto elevato di Windows) ---------- */
 
 @media (forced-colors: active) {
-  .pulsante, .riquadro, .promemoria, .scheda a, .vicino, .ingresso, .prima-volta, .fondo-pagina a { border: 2px solid CanvasText; }
+  .pulsante, .riquadro, .promemoria, .scheda a, .vicino, .ingresso, .prima-volta, .fondo-pagina a, .salto { border: 2px solid CanvasText; }
 }
 
 /* ---------- stampa della pagina ---------- */
 
 @media print {
-  .testata nav, .salta, .briciole, .vicini, .azione, .prima-volta, .fondo-pagina, .ingressi { display: none; }
+  .testata nav, .salta, .briciole, .vicini, .azione, .prima-volta, .fondo-pagina, .ingressi, .salti { display: none; }
   body { background: #fff; font-size: 12pt; }
   .riquadro, .promemoria { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
 }

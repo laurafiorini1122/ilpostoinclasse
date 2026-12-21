@@ -102,8 +102,36 @@ IDEE_TESTO = (
 IDEE_VUOTO_SOGGETTO = "Non ci sono ancora idee per questo soggetto."
 IDEE_VUOTO_GENERALE = "Le prime idee arriveranno presto."
 
-FOGLIO_IN_PREPARAZIONE = "Foglio in preparazione"
 RIGHE_FOGLIO_NOMI = 20
+
+SCHEDE_IN_PREPARAZIONE = "Schede in preparazione"
+# File delle schede del bambino in disegni/: 01-bambino.pdf ... 15-bambino.pdf
+# e un file unico con tutte.
+SUFFISSO_BAMBINO = "-bambino"
+TUTTE_BAMBINO = "tutte-bambino"
+
+BAMBINO_CHE_COSA_FA = [
+    "Risponde alla domanda e colora il disegno. Se è stanco o troppo piccolo, racconta e un adulto scrive per lui.",
+    "Un adulto fotografa la pagina colorata e la manda all'insegnante di classe, con il numero e il titolo "
+    "del soggetto. La pagina con le risposte scritte si manda solo se il bambino è d'accordo.",
+]
+# Soggetti in cui alla classe serve anche quello che il bambino scrive.
+BAMBINO_PARTE_SCRITTA = {
+    "05": "Alla classe servono il nome e le regole del gioco: se il bambino non vuole mandare la pagina scritta, "
+          "un adulto ricopia solo quella parte.",
+    "11": "Alla classe servono i posti del mondo inventato: se il bambino non vuole mandare la pagina scritta, "
+          "un adulto ricopia solo quella parte.",
+    "13": "Alla classe servono le tre cose scelte e i loro poteri segreti: se il bambino non vuole mandare "
+          "la pagina scritta, un adulto ricopia solo quella parte.",
+}
+# Una riga di spiegazione per ogni modo di lavorare (le chiavi vengono da ancora_modo).
+SPIEGA_MODO = {
+    "cartellone": "Ognuno fa il suo pezzo al proprio banco. I pezzi si ritagliano e si incollano "
+                  "su un cartellone, insieme a quello del bambino.",
+    "piccoli-gruppi": "Gruppi di quattro o cinque compagni preparano ciascuno un foglio "
+                      "e i fogli vanno tutti al bambino.",
+    "tutta-la-classe": "La classe discute, sceglie o vota e arriva a un solo lavoro comune.",
+}
 
 PIEDE_PDF = "Presentazione completa in PDF (in preparazione)"
 PIEDE_PDF_LINK = "Presentazione completa"
@@ -613,6 +641,17 @@ def corpo_home():
 """
 
 
+def scarica_html(nome_file, testo, download, radice, manca, classe=""):
+    """Il pulsante per scaricare un PDF di disegni/; se il file non c'è, il segnaposto."""
+    pdf = DISEGNI / f"{nome_file}.pdf"
+    if not pdf.exists():
+        return f'<div class="segnaposto">\n  <p><strong>{e(manca)}</strong></p>\n</div>'
+    return f"""<p><a class="pulsante pulsante-grande{classe}" href="{radice}disegni/{nome_file}.pdf" download="{e(download)}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>{e(testo)}<span class="pulsante-dettaglio">PDF, A4, {peso(pdf.stat().st_size)}</span></span>
+  </a></p>"""
+
+
 def corpo_elenco(soggetti, descrizioni):
     voci = []
     for s in soggetti:
@@ -631,6 +670,12 @@ def corpo_elenco(soggetti, descrizioni):
 <ol class="elenco">
 {chr(10).join(voci)}
 </ol>
+
+<section class="riquadro tutte-le-schede" aria-labelledby="tutte">
+  <h2 id="tutte">Tutte le schede del bambino</h2>
+  <p>Un file unico con le schede di tutti i soggetti, per chi vuole stamparle in una volta sola.</p>
+{scarica_html(TUTTE_BAMBINO, "Scarica tutte le schede del bambino", "Il-mio-posto-tutte-le-schede-del-bambino.pdf", "../", SCHEDE_IN_PREPARAZIONE, " pulsante-bambino")}
+</section>
 """
 
 
@@ -657,71 +702,77 @@ def passi_html(passi):
 
 
 def corpo_soggetto(s):
+    """La pagina divisa in due zone: il bambino e la classe, ognuna con le sue schede."""
     c = s["codice"]
     stimolo = "\n".join(f"<p>{e(p)}</p>" for p in s["stimolo"])
     arriva = "\n".join(f"<p>{e(p)}</p>" for p in s["arriva"])
-    pagina4 = (f'<p class="pagina4">Nel suo quaderno, la pagina 4 di questo soggetto si intitola '
-               f'<strong>{e(s["titolo_quaderno"])}</strong>.</p>' if s["titolo_quaderno"] else "")
+    fa = "\n".join(f"<p>{e(p)}</p>" for p in BAMBINO_CHE_COSA_FA + (
+        [BAMBINO_PARTE_SCRITTA[c]] if c in BAMBINO_PARTE_SCRITTA else []))
+    incolla = (f'<p>La scheda dove conservare il lavoro della classe si intitola <strong>{e(s["titolo_quaderno"])}</strong> '
+               f'ed è fra le schede del bambino.</p>' if s["titolo_quaderno"] else "")
+    spiega = SPIEGA_MODO.get(ancora_modo(s["modo"]), "")
+    modo = (f'<h3>Come lavora</h3>\n<p><strong>{e(s["modo"])}.</strong> {e(spiega)}</p>' if s["modo"] else "")
 
-    pdf = DISEGNI / f"{c}.pdf"
-    if pdf.exists():
-        foglio = f"""<p><a class="pulsante pulsante-grande" href="../../disegni/{c}.pdf" download="{e(nome_download(s))}">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Scarica il foglio «{e(s['titolo'])}»<span class="pulsante-dettaglio">PDF, A4, {peso(pdf.stat().st_size)}</span></span>
-  </a></p>"""
-    else:
-        foglio = f"""<div class="segnaposto">
-  <p><strong>{e(FOGLIO_IN_PREPARAZIONE)}</strong></p>
-</div>"""
+    schede_bambino = scarica_html(
+        c + SUFFISSO_BAMBINO, "Scarica le schede del bambino",
+        nome_download(s).replace(".pdf", "-schede-del-bambino.pdf"), "../../",
+        SCHEDE_IN_PREPARAZIONE, " pulsante-bambino")
+    schede_classe = scarica_html(
+        c, "Scarica le schede per la classe",
+        nome_download(s).replace(".pdf", "-schede-per-la-classe.pdf"), "../../", SCHEDE_IN_PREPARAZIONE)
     if usa_foglio_nomi(s):
-        foglio += f"""
-<h3>Il foglio dei nomi</h3>
-<p>Un foglio A4 con il titolo del soggetto e le righe per i nomi.</p>
+        schede_classe += f"""
+<p>Serve anche un foglio A4 con il titolo del soggetto e le righe per i nomi.</p>
 <p><a class="pulsante" href="../../foglio-dei-nomi/?n={c}">Apri il foglio dei nomi per «{e(s['titolo'])}»</a></p>"""
 
     idee = contributi_html(leggi_idee(IDEE / f"{c}.txt", AVVISI), IDEE_VUOTO_SOGGETTO)
-    link_idee = '<a href="../../idee-e-consigli/">Idee e consigli</a>'
-    testo_idee = in_linea(IDEE_TESTO).replace("{link}", link_idee)
-    modo = (f'<p class="modo"><strong>{e(s["modo"])}</strong></p>\n'
-            f'<p><a href="../../come-funziona/#{ancora_modo(s["modo"])}">Come funziona questo modo di lavorare</a></p>'
-            if s["modo"] else "")
+    testo_idee = in_linea(IDEE_TESTO).replace(
+        "{link}", '<a href="../../idee-e-consigli/">Idee e consigli</a>')
 
-    return f"""<aside class="prima-volta" aria-label="Se è la prima volta">
-  <p>È la prima volta? <a href="../../per-cominciare/">Leggi Per cominciare</a></p>
-</aside>
-
-<section class="apertura apertura-soggetto">
+    return f"""<section class="apertura apertura-soggetto">
   <p class="numero"><span class="visually-hidden">Soggetto numero </span><span aria-hidden="true">Soggetto</span> <span class="numero-cifre">{c}</span></p>
   <h1>{e(s['titolo'])}</h1>
+  <nav class="salti" aria-label="In questa pagina">
+    <a class="salto salto-bambino" href="#bambino">Per il bambino</a>
+    <a class="salto salto-classe" href="#classe">Per la classe</a>
+  </nav>
 </section>
 
-<section class="riquadro" aria-labelledby="bambino">
-  <h2 id="bambino">Che cosa ha fatto il bambino</h2>
-  <p class="etichetta">Nella sua pagina ha trovato questa domanda:</p>
-  <blockquote class="stimolo">
+<section class="zona zona-bambino" id="bambino" aria-labelledby="titolo-bambino">
+  <div class="zona-testa">
+    <h2 id="titolo-bambino">Il bambino</h2>
+    <p>Per chi lo segue in ospedale o a casa</p>
+  </div>
+  <div class="zona-corpo">
+<h3>La domanda che trova nella scheda</h3>
+<blockquote class="stimolo">
 {stimolo}
-  </blockquote>
+</blockquote>
+<h3>Che cosa fa</h3>
+{fa}
+<h3>Le sue schede</h3>
+{schede_bambino}
+  </div>
 </section>
 
-<section class="riquadro" aria-labelledby="modo">
-  <h2 id="modo">Come lavora la classe</h2>
-  {modo}
-</section>
-
-<section class="riquadro" aria-labelledby="passi">
-  <h2 id="passi">Che cosa fa la classe, passo per passo</h2>
+<section class="zona zona-classe" id="classe" aria-labelledby="titolo-classe">
+  <div class="zona-testa">
+    <h2 id="titolo-classe">La classe</h2>
+    <p>Per l'insegnante e i compagni</p>
+  </div>
+  <div class="zona-corpo">
+{modo}
+<h3>Che cosa fa, passo per passo</h3>
 {passi_html(s["passi"])}
+<h3>Le schede per la classe</h3>
+{schede_classe}
+  </div>
 </section>
 
 <section class="riquadro" aria-labelledby="arriva">
-  <h2 id="arriva">Che cosa arriva al bambino</h2>
+  <h2 id="arriva">Che cosa torna al bambino</h2>
 {arriva}
-{pagina4}
-</section>
-
-<section class="riquadro" aria-labelledby="fogli">
-  <h2 id="fogli">Fogli da stampare</h2>
-{foglio}
+{incolla}
 </section>
 
 <section class="riquadro riquadro-idee" aria-labelledby="idee">
@@ -731,8 +782,9 @@ def corpo_soggetto(s):
 </section>
 
 <nav class="fondo-pagina" aria-label="Altre pagine">
-  <a href="../../come-funziona/#attenzioni">Alcune attenzioni</a>
   <a href="../">Torna all'elenco dei soggetti</a>
+  <a href="../../per-cominciare/">È la prima volta? Leggi Per cominciare</a>
+  <a href="../../come-funziona/#attenzioni">Alcune attenzioni</a>
 </nav>
 """
 
@@ -890,7 +942,7 @@ def costruisci(soggetti):
         cartella = SITO / "classe" / s["codice"]
         scrivi(cartella / "index.html", pagina(
             radice="../../", titolo=f"{s['codice']}. {s['titolo']} · {NOME_SITO}",
-            descrizione=f"Soggetto {s['codice']}, {s['titolo']}: che cosa fa la classe, passo per passo, e i fogli da stampare.",
+            descrizione=f"Soggetto {s['codice']}, {s['titolo']}: che cosa fa il bambino, che cosa fa la classe e le schede da stampare.",
             corpo=corpo_soggetto(s), classe_body=tema(s["tipo"]), sezione="elenco"))
         senza_zero = str(int(s["codice"]))
         if senza_zero != s["codice"]:
@@ -952,17 +1004,24 @@ def main():
 
     codici = {s["codice"] for s in soggetti}
     presenti = sorted(p.stem for p in DISEGNI.glob("*.pdf"))
-    estranei = [p for p in presenti if p not in codici]
+    validi = codici | {c + SUFFISSO_BAMBINO for c in codici} | {TUTTE_BAMBINO}
+    estranei = [p for p in presenti if p not in validi]
     mancanti = [c for c in sorted(codici) if c not in presenti]
+    mancanti_bambino = [c for c in sorted(codici) if c + SUFFISSO_BAMBINO not in presenti]
 
     print(f"\nFatto. Pagine create: {len(soggetti)} soggetti, più home, elenco, quattro pagine di testo e il foglio dei nomi.")
-    print(f"Fogli da stampare presenti: {len(presenti) - len(estranei)} su {len(soggetti)}.")
+    print(f"Schede per la classe presenti: {len(codici) - len(mancanti)} su {len(codici)}.")
     if mancanti:
-        print("Fogli che mancano ancora (al loro posto c'è «Foglio in preparazione»): " + ", ".join(mancanti))
+        print(f"  Mancano (al loro posto c'è «{SCHEDE_IN_PREPARAZIONE}»): " + ", ".join(mancanti))
+    print(f"Schede del bambino presenti: {len(codici) - len(mancanti_bambino)} su {len(codici)}.")
+    if mancanti_bambino:
+        print(f"  Mancano (al loro posto c'è «{SCHEDE_IN_PREPARAZIONE}»): " + ", ".join(mancanti_bambino))
+    if TUTTE_BAMBINO not in presenti:
+        print(f"Manca anche il file unico {TUTTE_BAMBINO}.pdf.")
     if creati:
         print("File delle idee creati vuoti in idee/: " + ", ".join(creati))
     for p in estranei:
-        print(f"Avviso: il file disegni/{p}.pdf non corrisponde a nessun soggetto. Il nome deve essere 01.pdf, 02.pdf...")
+        print(f"Avviso: il file disegni/{p}.pdf non corrisponde a nessun soggetto. Il nome deve essere 01.pdf (classe), 01-bambino.pdf oppure tutte-bambino.pdf.")
     for a in AVVISI:
         print("Avviso: " + a)
     print("\nPer vedere il sito sul computer: doppio clic su anteprima.bat")

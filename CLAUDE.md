@@ -39,7 +39,9 @@ spesso da telefono.
 - Foglio dei nomi unico in `/foglio-dei-nomi/?n=NN` (titolo messo da un piccolo script inline),
   linkato dai soggetti con «Cartellone a tessere» nella colonna R.
 - Segnaposto sempre tratteggiati (`.segnaposto`, `.segnaposto-breve`, `[[testo]]` nei file di testi/).
-- `disegni/NN.pdf` li mette Laura. In `sito/disegni` c'è solo una copia per l'anteprima
+- Pagina del soggetto in due zone, «Il bambino» (blu) e «La classe» (terracotta); lì si parla di schede,
+  non di quaderno. I link che portano fuori stanno in fondo alla pagina.
+- In `disegni/` i PDF li mette Laura: `NN.pdf` (classe), `NN-bambino.pdf`, `tutte-bambino.pdf` (file unico). In `sito/disegni` c'è solo una copia per l'anteprima
   (ignorata da git); la Action `.github/workflows/pubblica.yml` copia `disegni/` in `sito/` e pubblica.
 - Presentazione in `presentazione/presentazione.pdf` (nome fisso: per una versione nuova si sostituisce
   il file). Link nel piè di pagina; come i disegni, in `sito/` c'è solo la copia per l'anteprima.

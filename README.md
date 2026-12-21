@@ -12,7 +12,7 @@ Per pubblicare il sito e per il dominio leggi `GUIDA.md`.
 | La riga di descrizione di ogni soggetto nell'elenco | `testi/descrizioni.txt` |
 | I testi delle pagine Il quaderno, Per cominciare, Come funziona, Idee e consigli, Come averlo | `testi/` (un file per pagina) |
 | Le idee dalle classi e i consigli | `idee/` (un file per soggetto e `generale.txt`) |
-| I fogli da stampare per la classe | `disegni/` (`01.pdf`, `02.pdf` ...) |
+| Le schede da stampare | `disegni/` (`01.pdf` per la classe, `01-bambino.pdf` per il bambino, `tutte-bambino.pdf` per il file unico) |
 | Colori e grafica | `modello/stile.css` |
 | Il sito pronto | `sito/`: lo crea lo script, non si modifica a mano |
 
@@ -86,4 +86,4 @@ Dopo una modifica: doppio clic su `aggiorna_sito.bat`.
 - La traccia del messaggio alla classe: `testi/per-cominciare.txt`.
 - L'indirizzo email per le idee: `testi/idee-e-consigli.txt`, dove c'è `[[indirizzo da definire]]`.
 - La presentazione in PDF nel piè di pagina: in alto in `genera.py` (`PIEDE_PDF`).
-- I fogli da stampare: quando un PDF è pronto, mettilo in `disegni/` con il numero del soggetto.
+- Le schede da stampare: quando un PDF è pronto, mettilo in `disegni/` con il nome giusto (`01.pdf` per la classe, `01-bambino.pdf` per il bambino, `tutte-bambino.pdf` per il file unico).
