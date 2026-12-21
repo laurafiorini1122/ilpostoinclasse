@@ -17,6 +17,7 @@ Lo script:
 Usa solo Python standard: non serve installare niente.
 """
 
+import hashlib
 import html
 import json
 import re
@@ -561,6 +562,13 @@ def voce_presentazione(radice):
             f'(PDF, {peso(PRESENTAZIONE.stat().st_size)})')
 
 
+def versione_stile():
+    """Un codice che cambia solo quando cambia la grafica: così il browser di chi
+    ha già visitato il sito scarica subito quella nuova, invece di usare la vecchia."""
+    testo = (MODELLO / "stile.css").read_text(encoding="utf-8")
+    return hashlib.sha256(testo.encode("utf-8")).hexdigest()[:8]
+
+
 def pagina(*, radice, titolo, descrizione, corpo, classe_body, attiva="", sezione="", extra_testa="", extra_piede=""):
     """radice: percorso relativo verso la cartella principale del sito ('', '../', '../../').
     attiva: la voce del menu che corrisponde a questa pagina; sezione: la voce a cui la pagina appartiene."""
@@ -586,7 +594,7 @@ def pagina(*, radice, titolo, descrizione, corpo, classe_body, attiva="", sezion
 <meta name="description" content="{e(descrizione)}">
 <meta name="theme-color" content="#fff4c7">
 {extra_testa}<link rel="icon" href="{radice}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{radice}stile.css">
+<link rel="stylesheet" href="{radice}stile.css?v={versione_stile()}">
 </head>
 <body class="tema-{classe_body}">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
