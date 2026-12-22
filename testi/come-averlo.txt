@@ -5,9 +5,9 @@
 # **parole** in grassetto; [[testo]] un segnaposto in un riquadro tratteggiato.
 # Dopo una modifica: doppio clic su aggiorna_sito.bat.
 
-Il quaderno è gratuito: tutte le pagine si scaricano dal sito e si possono stampare per uso scolastico. Per ora il sito è all'indirizzo provvisorio https://laurafiorini1122.github.io/ilpostoinclasse/.
+Le schede si potranno scaricare gratis dal sito, dove ora sono in preparazione, e stampare per uso scolastico. Chi preferisce il quaderno stampato e rilegato potrà acquistarlo su Amazon al prezzo minimo consentito, circa 5-6 euro, senza alcun guadagno per l'autrice. Per ora il sito è all'indirizzo provvisorio https://laurafiorini1122.github.io/ilpostoinclasse/.
 
 - **Dal sito, gratis.** Le pagine del bambino si stampano in A4 e si raccolgono in un quadernone, in una cartellina o con una spirale. Le pagine per la classe sono in un elenco numerato, con il titolo e una breve descrizione di ogni soggetto.
-- **Stampato e rilegato, a prezzo di costo.** Chi preferisce avere tutto raccolto può acquistarlo su Amazon in formato A4 a circa 5 euro (prezzo da confermare), che copre solo la stampa. Tiene insieme, nell'ordine giusto, le pagine del bambino e quelle della classe e diventa più facilmente un ricordo da conservare.
+- **Stampato e rilegato.** Il quaderno di Amazon è in formato A4. Tiene insieme le pagine del bambino e quelle della classe e diventa più facilmente un ricordo da conservare.
 
 Il sito non usa cookie, non raccoglie dati e non contiene statistiche.

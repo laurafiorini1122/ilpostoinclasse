@@ -111,19 +111,20 @@ SCHEDE_IN_PREPARAZIONE = "Schede in preparazione"
 SUFFISSO_BAMBINO = "-bambino"
 TUTTE_BAMBINO = "tutte-bambino"
 
-BAMBINO_CHE_COSA_FA = [
-    "Risponde alla domanda e colora il disegno. Se è stanco o troppo piccolo, racconta e un adulto scrive per lui.",
-    "Un adulto fotografa la pagina colorata e la manda all'insegnante di classe, con il numero e il titolo "
-    "del soggetto. La pagina con le risposte scritte si manda solo se il bambino è d'accordo.",
-]
-# Soggetti in cui alla classe serve anche quello che il bambino scrive.
-BAMBINO_PARTE_SCRITTA = {
-    "05": "Alla classe servono il nome e le regole del gioco: se il bambino non vuole mandare la pagina scritta, "
-          "un adulto ricopia solo quella parte.",
-    "11": "Alla classe servono i posti del mondo inventato: se il bambino non vuole mandare la pagina scritta, "
-          "un adulto ricopia solo quella parte.",
-    "13": "Alla classe servono le tre cose scelte e i loro poteri segreti: se il bambino non vuole mandare "
-          "la pagina scritta, un adulto ricopia solo quella parte.",
+BAMBINO_RISPONDE = ("Risponde alla domanda e colora il disegno. Se è stanco o troppo piccolo, "
+                    "racconta e un adulto scrive per lui.")
+BAMBINO_MANDA = (
+    "Un adulto fa la scansione delle due pagine, quella scritta e quella colorata, e le manda all'insegnante "
+    "di classe con il numero e il titolo del soggetto. Se la scansione non è possibile, va bene anche una foto, "
+    "fatta dall'alto e con una buona luce. Se c'è qualcosa che il bambino preferisce tenere per sé, non si manda.")
+# Soggetti in cui il primo paragrafo («Risponde alla domanda...») è diverso.
+BAMBINO_RISPONDE_SOGGETTO = {
+    "01": "È sempre il primo soggetto. Disegna grande il suo custode, in piedi sul banco, e colora tutto. "
+          "Poi scrive come si chiama e che poteri ha. Se è stanco o troppo piccolo, racconta e un adulto scrive per lui.",
+}
+# Soggetti in cui il bambino fa anche qualcos'altro (va prima della frase sulla scansione).
+BAMBINO_IN_PIU = {
+    "07": "Ricalca la mano anche su un altro foglio, da mandare alla classe.",
 }
 # Una riga di spiegazione per ogni modo di lavorare (le chiavi vengono da ancora_modo).
 SPIEGA_MODO = {
@@ -714,8 +715,8 @@ def corpo_soggetto(s):
     c = s["codice"]
     stimolo = "\n".join(f"<p>{e(p)}</p>" for p in s["stimolo"])
     arriva = "\n".join(f"<p>{e(p)}</p>" for p in s["arriva"])
-    fa = "\n".join(f"<p>{e(p)}</p>" for p in BAMBINO_CHE_COSA_FA + (
-        [BAMBINO_PARTE_SCRITTA[c]] if c in BAMBINO_PARTE_SCRITTA else []))
+    fa = "\n".join(f"<p>{e(p)}</p>" for p in [BAMBINO_RISPONDE_SOGGETTO.get(c, BAMBINO_RISPONDE)]
+                   + ([BAMBINO_IN_PIU[c]] if c in BAMBINO_IN_PIU else []) + [BAMBINO_MANDA])
     incolla = (f'<p>La scheda dove conservare il lavoro della classe si intitola <strong>{e(s["titolo_quaderno"])}</strong> '
                f'ed è fra le schede del bambino.</p>' if s["titolo_quaderno"] else "")
     spiega = SPIEGA_MODO.get(ancora_modo(s["modo"]), "")
@@ -966,7 +967,7 @@ def costruisci(soggetti):
         ("idee-e-consigli", "I consigli di chi lo usa", "idee-e-consigli.txt", {"{{consigli}}": consigli},
          "I consigli di insegnanti, docenti e famiglie che usano il quaderno."),
         ("come-averlo", "Come averlo", "come-averlo.txt", None,
-         "Come avere il quaderno: dal sito, gratis, oppure stampato e rilegato."),
+         "Come avere il quaderno: le schede dal sito oppure il quaderno stampato e rilegato."),
     ]
     for cartella, titolo, file, segnaposti, descr in fisse:
         if not (TESTI / file).exists():
