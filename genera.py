@@ -110,6 +110,8 @@ SCHEDE_IN_PREPARAZIONE = "Schede in preparazione"
 # e un file unico con tutte.
 SUFFISSO_BAMBINO = "-bambino"
 TUTTE_BAMBINO = "tutte-bambino"
+# Nota di stampa accanto alle schede del bambino, per soggetto.
+NOTA_STAMPA_BAMBINO = {"01": "Da stampare solo fronte"}
 
 BAMBINO_RISPONDE = ("Risponde alla domanda e colora il disegno. Se è stanco o troppo piccolo, "
                     "racconta e un adulto scrive per lui.")
@@ -726,6 +728,8 @@ def corpo_soggetto(s):
         c + SUFFISSO_BAMBINO, "Scarica le schede del bambino",
         nome_download(s).replace(".pdf", "-schede-del-bambino.pdf"), "../../",
         SCHEDE_IN_PREPARAZIONE, " pulsante-bambino")
+    if c in NOTA_STAMPA_BAMBINO and (DISEGNI / f"{c}{SUFFISSO_BAMBINO}.pdf").exists():
+        schede_bambino += f"\n<p><strong>{e(NOTA_STAMPA_BAMBINO[c])}</strong></p>"
     schede_classe = scarica_html(
         c, "Scarica le schede per la classe",
         nome_download(s).replace(".pdf", "-schede-per-la-classe.pdf"), "../../", SCHEDE_IN_PREPARAZIONE)
